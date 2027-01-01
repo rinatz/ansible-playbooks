@@ -1,11 +1,22 @@
 ---
+# Files that differ are moved to ~/.local/state/mise/dotfiles-backups.
 - name: Install dotfiles
-  ansible.builtin.shell: |
-    set -o pipefail
-    curl -fsSL https://bit.ly/rinatz-dotfiles | bash
-  args:
-    executable: /bin/bash
+  ansible.builtin.command:
+    argv:
+      - "{{ ansible_env.HOME }}/.local/bin/mise"
+      - bootstrap
+      - --from
+      - https://github.com/rinatz/dotfiles.git
+      - --from-dir
+      - "{{ ansible_env.HOME }}/.dotfiles"
+      - --only
+      - dotfiles
+      - --update
+      - --force-dotfiles
+      - --yes
   register: result
-  changed_when: result.rc == 0
+  changed_when: >-
+    (result.stdout + result.stderr)
+    is search('Cloning into|Fast-forward|mise files: applied')
   tags:
     - dotfiles
