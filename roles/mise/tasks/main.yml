@@ -8,12 +8,3 @@
     creates: "{{ ansible_env.HOME }}/.local/bin/mise"
   tags:
     - mise
-
-- name: Update mise
-  ansible.builtin.command:
-    cmd: "{{ ansible_env.HOME }}/.local/bin/mise self-update --yes"
-  register: result
-  changed_when: "'Updated mise' in result.stdout + result.stderr"
-  tags:
-    - mise
-    - dotfiles
