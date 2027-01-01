@@ -1,14 +1,4 @@
 ---
-- name: Install bash-completion
-  become: true
-  ansible.builtin.apt:
-    name: bash-completion
-    state: present
-    update_cache: true
-    cache_valid_time: 3600
-  tags:
-    - dotfiles
-
 - name: Install dotfiles
   ansible.builtin.shell: |
     set -o pipefail

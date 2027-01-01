@@ -17,6 +17,5 @@
     - docker
     - devtools
     - rust
-    - fzf
     - mise
     - dotfiles
