@@ -8,3 +8,25 @@
     creates: "{{ ansible_env.HOME }}/.local/bin/mise"
   tags:
     - mise
+
+# Files that differ are moved to ~/.local/state/mise/dotfiles-backups.
+- name: Install dotfiles
+  ansible.builtin.command:
+    argv:
+      - "{{ ansible_env.HOME }}/.local/bin/mise"
+      - bootstrap
+      - --from
+      - https://github.com/rinatz/dotfiles.git
+      - --from-dir
+      - "{{ ansible_env.HOME }}/.dotfiles"
+      - --only
+      - dotfiles
+      - --update
+      - --force-dotfiles
+      - --yes
+  register: result
+  changed_when: >-
+    (result.stdout + result.stderr)
+    is search('Cloning into|Fast-forward|mise files: applied')
+  tags:
+    - mise

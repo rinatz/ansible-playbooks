@@ -6,13 +6,22 @@ This repository contains Ansible playbooks for provisioning a local development 
 
 ## Usage
 
-Run the bootstrap script from the repository root:
+Install Ansible:
 
 ```bash
-./bootstrap.sh
+sudo apt-get update
+sudo apt-get install -y software-properties-common git
+sudo apt-add-repository --yes ppa:ansible/ansible
+sudo apt-get install -y ansible
 ```
 
-The script installs Ansible and executes `site.yml` locally.
+Run the playbook. There is no need to clone this repository first:
+
+```bash
+ansible-pull -K -U https://github.com/rinatz/ansible-playbooks.git site.yml
+```
+
+`-K` asks for your `sudo` password at the start.
 
 ## Supported OS
 

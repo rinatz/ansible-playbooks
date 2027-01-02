@@ -1,6 +1,6 @@
 ---
 - name: Run all roles
-  hosts: all
+  hosts: localhost
   pre_tasks:
     - name: Verify supported operating system
       ansible.builtin.assert:
@@ -16,6 +16,4 @@
     - git
     - docker
     - devtools
-    - rust
     - mise
-    - dotfiles
