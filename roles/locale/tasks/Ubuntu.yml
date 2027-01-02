@@ -1,16 +1,4 @@
 ---
-# English messages with UTF-8. C.UTF-8 is built into Ubuntu, so nothing to install.
-- name: Set default locale
-  become: true
-  ansible.builtin.lineinfile:
-    path: /etc/default/locale
-    regexp: "^LANG="
-    line: LANG=C.UTF-8
-    create: true
-    mode: "0644"
-  tags:
-    - locale
-
 - name: Set timezone
   become: true
   community.general.timezone:
