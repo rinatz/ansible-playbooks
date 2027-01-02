@@ -13,7 +13,6 @@
   roles:
     - setup
     - locale
-    - git
     - docker
     - devtools
     - mise
