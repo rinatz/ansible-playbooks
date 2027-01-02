@@ -12,7 +12,6 @@
         - always
   roles:
     - setup
-    - locale
     - docker
     - devtools
     - mise
